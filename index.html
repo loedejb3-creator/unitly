@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>unitly — unit converter</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">unitly</span>
+    <span class="tagline">unit conversion with exact factor tables — offline, zero dependencies</span>
+  </header>
+
+  <main class="card">
+    <div class="row">
+      <label class="field grow">
+        <span>Value</span>
+        <input id="value" type="number" step="any" value="1">
+      </label>
+      <label class="field">
+        <span>Category</span>
+        <select id="category"></select>
+      </label>
+      <label class="field">
+        <span>From</span>
+        <select id="from"></select>
+      </label>
+      <button id="swap" type="button" title="swap units">⇄</button>
+      <label class="field">
+        <span>To</span>
+        <select id="to"></select>
+      </label>
+    </div>
+
+    <div class="resultbox">
+      <div id="result" class="result">—</div>
+      <div id="warning" class="warning hidden"></div>
+      <div id="detail" class="detail"></div>
+    </div>
+  </main>
+
+  <section class="pane wide">
+    <div class="pane-head"><h2>Units in this category</h2></div>
+    <table id="unitTable"></table>
+  </section>
+
+  <footer class="foot">
+    Linear units convert through their SI base factor; temperature uses affine transforms
+    (and flags physically impossible results below absolute zero instead of hiding them).
+    Decimal (KB, MB) and binary (KiB, MiB) byte families are kept strictly apart.
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
